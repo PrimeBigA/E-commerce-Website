@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Order History</h1>
+<p class="subtitle">{{ session.username }}</p>
+
+{% if orders %}
+<div class="card" style="overflow: hidden;">
+    <table>
+        <thead>
+            <tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td style="color: #444;">{{ o['id'] }}</td>
+                <td style="color: #fff;">{{ o['name'] }}</td>
+                <td>{{ o['quantity'] }}</td>
+                <td>${{ "%.2f"|format(o['unit_cost']) }}</td>
+                <td style="color: #fff; font-weight: bold;">${{ "%.2f"|format(o['line_total']) }}</td>
+                <td style="color: #444; font-size: 12px;">{{ o['date'][:16] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p style="color: #555;">No orders yet. <a href="/products">Start shopping</a></p>
+{% endif %}
+
+{% endblock %}

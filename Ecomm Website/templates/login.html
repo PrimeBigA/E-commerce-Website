@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width: 360px; margin: 60px auto;">
+    <h1 style="margin-bottom: 20px;">Login</h1>
+    <div class="card" style="padding: 24px;">
+        <form method="POST" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+                <label style="display: block; color: #555; font-size: 12px; margin-bottom: 6px;">Username</label>
+                <input type="text" name="username" autofocus required>
+            </div>
+            <div>
+                <label style="display: block; color: #555; font-size: 12px; margin-bottom: 6px;">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Login</button>
+        </form>
+    </div>
+    <p style="color: #555; font-size: 12px; margin-top: 14px; text-align: center;">
+        No account? <a href="/register" style="color: #888;">Register</a>
+    </p>
+</div>
+
+{% endblock %}

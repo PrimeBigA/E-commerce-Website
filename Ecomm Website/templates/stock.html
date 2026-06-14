@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Stock Levels</h1>
+<p class="subtitle">{{ products | length }} products</p>
+
+<div class="card" style="overflow: hidden;">
+    <table>
+        <thead>
+            <tr><th>#</th><th>Product</th><th>Price</th><th>Stock</th><th>Update</th></tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td style="color: #444;">{{ p['id'] }}</td>
+                <td style="color: #fff;">{{ p['name'] }}</td>
+                <td>${{ "%.2f"|format(p['cost']) }}</td>
+                <td style="color: {% if p['stock_level'] == 0 %}#cc4444{% elif p['stock_level'] <= 10 %}#cc8800{% else %}#fff{% endif %};">
+                    {{ p['stock_level'] }}
+                </td>
+                <td>
+                    <form method="POST" action="/stock/update/{{ p['id'] }}" style="display: flex; gap: 6px; align-items: center;">
+                        <input type="number" name="new_stock" value="{{ p['stock_level'] }}" min="0" style="width: 70px;">
+                        <button type="submit" class="btn">Set</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

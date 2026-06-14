@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Checkout</h1>
+<p class="subtitle">Review and confirm</p>
+
+<p style="color: #888; margin-bottom: 20px; font-size: 13px;">
+    Delivering to: <strong style="color: #ccc;">{{ user['username'] }}</strong>
+    {% if user['address'] %} — {{ user['address'] }}{% endif %}
+</p>
+
+<div class="card" style="overflow: hidden; margin-bottom: 20px;">
+    <table>
+        <thead>
+            <tr><th>Product</th><th>Qty</th><th>Unit</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td style="color: #fff;">{{ item['name'] }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>${{ "%.2f"|format(item['cost']) }}</td>
+                <td style="color: #fff; font-weight: bold;">${{ "%.2f"|format(item['line_total']) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align: right; color: #888;">Total</td>
+                <td style="color: #fff; font-weight: bold;">${{ "%.2f"|format(total) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div style="display: flex; gap: 10px;">
+    <form method="POST">
+        <button type="submit" class="btn btn-primary">Confirm Order</button>
+    </form>
+    <a href="/cart" class="btn">Back to Cart</a>
+</div>
+
+{% endblock %}

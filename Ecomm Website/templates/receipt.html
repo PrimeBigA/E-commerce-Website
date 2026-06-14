@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1 style="margin-bottom: 4px;">Order Confirmed</h1>
+    <p class="subtitle">Thank you for your purchase!</p>
+
+    <div class="card" style="padding: 24px; margin-bottom: 20px;">
+        <h2 style="margin-bottom: 14px; font-size: 14px; color: #888; font-weight: normal; text-transform: uppercase; letter-spacing: 1px;">Receipt</h2>
+
+        <div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #222;">
+            <div style="color: #555; font-size: 12px; margin-bottom: 4px;">Customer</div>
+            <div style="color: #fff;">{{ order.username }}</div>
+            {% if order.email %}
+            <div style="color: #888; font-size: 12px;">{{ order.email }}</div>
+            {% endif %}
+        </div>
+
+        {% if order.address %}
+        <div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #222;">
+            <div style="color: #555; font-size: 12px; margin-bottom: 4px;">Delivery Address</div>
+            <div style="color: #ccc;">{{ order.address }}</div>
+        </div>
+        {% endif %}
+
+        <table style="width:100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px;">
+            <thead>
+                <tr>
+                    <th style="text-align:left; color:#555; font-size:11px; padding:8px 0; border-bottom:1px solid #222; font-weight:normal;">Product</th>
+                    <th style="text-align:center; color:#555; font-size:11px; padding:8px 0; border-bottom:1px solid #222; font-weight:normal;">Qty</th>
+                    <th style="text-align:right; color:#555; font-size:11px; padding:8px 0; border-bottom:1px solid #222; font-weight:normal;">Unit</th>
+                    <th style="text-align:right; color:#555; font-size:11px; padding:8px 0; border-bottom:1px solid #222; font-weight:normal;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.order_items %}
+                <tr>
+                    <td style="color:#fff; padding:10px 0; border-bottom:1px solid #1a1a1a;">{{ item.name }}</td>
+                    <td style="color:#ccc; padding:10px 0; border-bottom:1px solid #1a1a1a; text-align:center;">{{ item.quantity }}</td>
+                    <td style="color:#ccc; padding:10px 0; border-bottom:1px solid #1a1a1a; text-align:right;">${{ "%.2f"|format(item.cost) }}</td>
+                    <td style="color:#fff; font-weight:bold; padding:10px 0; border-bottom:1px solid #1a1a1a; text-align:right;">${{ "%.2f"|format(item.line_total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align:right; color:#888; padding:12px 0; font-size:13px;">Order Total</td>
+                    <td style="color:#fff; font-weight:bold; font-size:16px; padding:12px 0; text-align:right;">${{ "%.2f"|format(order.total) }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div style="background:#0f0f0f; border:1px solid #1a1a1a; border-radius:3px; padding:12px 14px; font-size:12px; color:#555;">
+            Payment processed · Items will be dispatched to your delivery address.
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+        <a href="/orders" class="btn btn-primary">View Order History</a>
+        <a href="/products" class="btn">Continue Shopping</a>
+    </div>
+</div>
+
+{% endblock %}

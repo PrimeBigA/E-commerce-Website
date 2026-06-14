@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Cart</h1>
+<p class="subtitle">{{ cart_items | length }} item(s)</p>
+
+{% if cart_items %}
+<div class="card" style="overflow: hidden; margin-bottom: 20px;">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Unit Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td style="color: #fff;">{{ item['name'] }}</td>
+                <td>${{ "%.2f"|format(item['cost']) }}</td>
+                <td>
+                    <form method="POST" action="/cart/update/{{ item['id'] }}" style="display:inline-flex; gap:4px; align-items:center;">
+                        <input type="number" name="quantity" value="{{ item['quantity'] }}"
+                               min="0" max="{{ item['stock_level'] }}"
+                               style="width:55px; text-align:center; padding:4px 6px;">
+                        <button type="submit" class="btn" style="padding:4px 10px; font-size:12px;">Update</button>
+                    </form>
+                </td>
+                <td style="color: #fff; font-weight: bold;">${{ "%.2f"|format(item['line_total']) }}</td>
+                <td>
+                    <form method="POST" action="/cart/remove/{{ item['id'] }}">
+                        <button type="submit" class="btn btn-danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align: right; color: #888;">Total</td>
+                <td style="color: #fff; font-weight: bold;">${{ "%.2f"|format(total) }}</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div style="display: flex; gap: 10px;">
+    <a href="/checkout" class="btn btn-primary">Checkout</a>
+    <a href="/products" class="btn">Continue Shopping</a>
+</div>
+
+{% else %}
+<p style="color: #555;">Your cart is empty. <a href="/products">Browse products</a></p>
+{% endif %}
+
+{% endblock %}
